@@ -3,140 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murat Film & Series Agent 6.7</title>
+<title>Murat Film & Series Agent 6.8</title>
 
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:#0b1020;
- color:#f3f6ff;
- font:16px system-ui;
-}
-
-main{
- max-width:1120px;
- margin:auto;
- padding:24px;
-}
-
+body{margin:0;background:#0b1020;color:#f3f6ff;font:16px system-ui}
+main{max-width:1120px;margin:auto;padding:24px}
 h1{font-size:clamp(25px,4vw,38px)}
-
 .panel,.card{
- background:#17233c;
- border:1px solid #354563;
- border-radius:14px;
- padding:17px;
- margin:14px 0;
+ background:#17233c;border:1px solid #354563;
+ border-radius:14px;padding:17px;margin:14px 0
 }
-
 input,button,select{
- background:#253653;
- color:white;
- border:1px solid #506484;
- border-radius:8px;
- padding:10px;
- font:inherit;
- max-width:100%;
+ background:#253653;color:white;border:1px solid #506484;
+ border-radius:8px;padding:10px;font:inherit;max-width:100%
 }
-
 button{cursor:pointer}
 button:hover{border-color:#8de8c3}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible{
- outline:3px solid #ffd76a;
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible{
+ outline:3px solid #ffd76a
 }
-
-.row{
- display:flex;
- flex-wrap:wrap;
- align-items:center;
- gap:10px;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
- gap:12px;
-}
-
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}
 .card{margin:0;min-width:0}
 .card button{margin:3px}
 .card h3{margin-bottom:5px}
-
 .muted{color:#b6c5df}
 .good{color:#89e9c1}
 .bad{color:#ffb0a8}
 .small{font-size:14px}
-
 .poster{
- width:100%;
- height:260px;
- object-fit:contain;
- background:#10192a;
- border-radius:8px;
+ width:100%;height:260px;object-fit:contain;
+ background:#10192a;border-radius:8px
 }
-
 .chip{
- display:inline-flex;
- align-items:center;
- gap:5px;
- background:#29415d;
- padding:8px;
- border-radius:8px;
- margin:4px;
+ display:inline-flex;align-items:center;gap:5px;
+ background:#29415d;padding:8px;border-radius:8px;margin:4px
 }
-
 #query{flex:1;min-width:180px}
 .rating{width:100%}
 label{display:block;margin:7px 0}
 .action{background:#176b61}
-
-.fit{
- font-size:23px;
- font-weight:750;
- color:#89e9c1;
- margin:8px 0;
-}
-
+.fit{font-size:23px;font-weight:750;color:#89e9c1;margin:8px 0}
 .fit.medium{color:#ffd76a}
 .fit.low{color:#ffb0a8}
-
 .reason{
- background:#203650;
- padding:9px;
- border-radius:8px;
- font-size:13px;
- margin:8px 0;
+ background:#203650;padding:9px;border-radius:8px;
+ font-size:13px;margin:8px 0
 }
-
-.stats{
- display:flex;
- flex-wrap:wrap;
- gap:12px;
- margin:12px 0;
-}
-
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
 .stat{
- background:#203650;
- padding:12px;
- border-radius:10px;
- flex:1;
- min-width:130px;
+ background:#203650;padding:12px;border-radius:10px;
+ flex:1;min-width:130px
 }
-
-.stat strong{
- display:block;
- font-size:22px;
- color:#89e9c1;
-}
-
+.stat strong{display:block;font-size:22px;color:#89e9c1}
 a{color:#9bd5ff}
-
+.overview{max-height:7em;overflow:hidden}
 @media(max-width:600px){
  main{padding:12px}
  .poster{height:190px}
@@ -147,63 +71,38 @@ a{color:#9bd5ff}
 <body>
 <main>
 
-<h1>🎬 Murat Film & Series Agent 6.7</h1>
-
+<h1>🎬 Murat Film & Series Agent 6.8</h1>
 <p class="muted">
-Dynamic Personal Fit • Netflix / Prime Video / IPTV •
-Kişisel film ve dizi önerileri
+Dynamic Personal Fit • Otomatik Film Keşfi • Netflix / Prime Video / IPTV
 </p>
 
 <section class="panel">
 <h2>🔐 Yönetici girişi</h2>
-
 <div class="row">
 <input id="password" type="password"
- autocomplete="current-password"
- placeholder="Yönetici şifresi">
-
+ autocomplete="current-password" placeholder="Yönetici şifresi">
 <label style="display:inline-flex;align-items:center;gap:6px">
-<input id="remember" type="checkbox">
-Beni hatırla
+<input id="remember" type="checkbox"> Beni hatırla
 </label>
-
 <button id="login">Giriş yap</button>
 <button id="logout">Çıkış</button>
 </div>
-
-<p id="authStatus" class="muted" role="status">
-Giriş bekleniyor.
-</p>
-
+<p id="authStatus" class="muted" role="status">Giriş bekleniyor.</p>
 <p class="muted small">
-Kalıcı giriş, aynı tarayıcıda 90 günlük kullanılmama süresiyle çalışır.
+Kalıcı oturum, aynı tarayıcıda 90 günlük kullanılmama süresiyle çalışır.
 </p>
 </section>
 
 <section class="panel">
 <h2>🧠 Kişisel öneri motorum</h2>
-
 <div class="stats">
-<div class="stat">
-<strong id="ratedCount">0</strong>
-Puanlanan film
+<div class="stat"><strong id="ratedCount">0</strong>Puanlanan film</div>
+<div class="stat"><strong id="favoriteCount">0</strong>Favori kişi</div>
+<div class="stat"><strong id="recommendCount">0</strong>CSV önerisi</div>
 </div>
-
-<div class="stat">
-<strong id="favoriteCount">0</strong>
-Favori kişi
-</div>
-
-<div class="stat">
-<strong id="recommendCount">0</strong>
-Önerilen film
-</div>
-</div>
-
 <p id="engineStatus" class="muted" role="status">
 Kişisel öneri motoru hazırlanıyor...
 </p>
-
 <p class="muted small">
 Uyum modeli: Tür %45 • Yönetmen %20 • Oyuncu %15 •
 IMDb %15 • Diğer tercih sinyalleri %5.
@@ -212,58 +111,39 @@ IMDb %15 • Diğer tercih sinyalleri %5.
 
 <section class="panel">
 <h2>❤️ Beğeni havuzum ve izleme listem</h2>
-
-<p id="prefStatus" class="muted" role="status">
-Giriş bekleniyor.
-</p>
-
+<p id="prefStatus" class="muted" role="status">Giriş bekleniyor.</p>
 <div id="prefs" class="row"></div>
 
 <h3>Favori oyuncu / yönetmen</h3>
-
 <div class="row">
-<input id="personId" type="number" min="1"
- placeholder="TMDb kişi ID">
-
+<input id="personId" type="number" min="1" placeholder="TMDb kişi ID">
 <input id="personName" placeholder="Ad soyad">
-
 <select id="personType">
 <option value="director">Yönetmen</option>
 <option value="actor">Oyuncu</option>
 </select>
-
 <button id="addPerson">Favorilere ekle</button>
 </div>
-
 <div id="people" class="row"></div>
 </section>
 
 <section class="panel">
 <h2>🔎 Film bul ve değerlendir</h2>
-
 <form id="searchForm" class="row">
 <input id="query" required minlength="2"
  placeholder="Film adı (örn. Arrival)">
 <button>Film ara</button>
 </form>
-
 <p id="searchStatus" class="muted" role="status"></p>
 <div id="results" class="grid"></div>
 </section>
 
 <section class="panel">
 <h2>📺 Dizi ekle</h2>
-
-<p class="muted">
-Dizi için TMDb TV kimliğini ve adını gir.
-</p>
-
+<p class="muted">Dizi için TMDb TV kimliğini ve adını gir.</p>
 <div class="row">
-<input id="tvId" type="number" min="1"
- placeholder="TMDb TV ID">
-
+<input id="tvId" type="number" min="1" placeholder="TMDb TV ID">
 <input id="tvTitle" placeholder="Dizi adı">
-
 <select id="tvStatus">
 <option value="liked">Beğendim</option>
 <option value="watching">İzliyorum</option>
@@ -271,44 +151,60 @@ Dizi için TMDb TV kimliğini ve adını gir.
 <option value="disliked">Beğenmedim</option>
 <option value="watchlist">İzleme listesi</option>
 </select>
-
-<select id="tvRating">
-<option value="">Puan yok</option>
-</select>
-
+<select id="tvRating"><option value="">Puan yok</option></select>
 <button id="saveTv">Diziyi kaydet</button>
 </div>
 </section>
 
 <section class="panel">
-<h2>⭐ Dinamik önerilerim</h2>
-
+<h2>🔎 Yeni Filmler Keşfet</h2>
+<p class="muted">
+Beğendiğim filmlerin türlerine göre TMDb'den yeni filmler keşfet.
+İzlediklerimi ve mevcut CSV önerilerimi tekrar gösterme.
+</p>
 <div class="row">
-<label>
-Öneri CSV
+<label>Minimum TMDb puanı
+<select id="discoverRating">
+<option value="6">6.0+</option>
+<option value="6.5" selected>6.5+</option>
+<option value="7">7.0+</option>
+<option value="7.5">7.5+</option>
+<option value="8">8.0+</option>
+</select>
+</label>
+<button id="discoverBtn" class="action" type="button">
+🔎 Yeni Filmler Keşfet
+</button>
+</div>
+<p id="discoverStatus" class="muted" role="status">
+Giriş yapıp kişisel profilin yüklenmesini bekle.
+</p>
+<div id="discoveredMovies" class="grid"></div>
+</section>
+
+<section class="panel">
+<h2>⭐ Dinamik önerilerim</h2>
+<div class="row">
+<label>Öneri CSV
 <input type="file" id="csv" accept=".csv,text/csv">
 </label>
-
 <input id="filter" placeholder="Önerilerde ara">
-
 <select id="sort">
 <option value="fit">Kişisel uyuma göre</option>
 <option value="imdb">IMDb puanına göre</option>
 <option value="csv">CSV sırasına göre</option>
 </select>
 </div>
-
 <p id="recommendStatus" class="muted" role="status">
 recommendations.csv yükleniyor...
 </p>
-
 <div id="recommendations" class="grid"></div>
 </section>
 
 <p class="muted small">
-Personal Fit, kayıtlı tercihlerden hesaplanan tahmini bir uyum
-göstergesidir. IMDb bilgileri CSV'den alınır. Prime Video ve
-IPTV erişilebilirlik bilgileri gerçek zamanlı doğrulanmış olmayabilir.
+Personal Fit tahmini bir uyum göstergesidir. Keşfedilen filmlerin
+IMDb puanı otomatik alınmadığından bu bileşen nötr değerlendirilir.
+Prime Video ve IPTV bilgileri gerçek zamanlı doğrulanmış olmayabilir.
 </p>
 
 </main>
@@ -318,20 +214,18 @@ IPTV erişilebilirlik bilgileri gerçek zamanlı doğrulanmış olmayabilir.
 'use strict';
 
 const API='https://murat-film-search.murat-genli.workers.dev';
-
 const SESSION_KEY='murat-film-session-v66';
 const OLD_SESSION_KEY='murat-film-session';
-
 const $=id=>document.getElementById(id);
 
 let session=null;
 let preferences=[];
 let people=[];
 let recommendations=[];
-
 let profileReady=false;
 let profileVersion=0;
 let renderVersion=0;
+let discoveryVersion=0;
 
 const movieCache=new Map();
 const profileGenres=new Map();
@@ -347,10 +241,11 @@ const message=(id,text,good=false)=>{
  $(id).className=good?'good':'bad';
 };
 
+const norm=s=>String(s||'').trim().toLocaleLowerCase('tr');
+
 function ratingSelect(){
  const s=node('select');
  s.className='rating';
-
  for(let i=0;i<=10;i++){
   const o=node('option',i?i+'/10':'Puan seç');
   o.value=i?String(i):'';
@@ -378,15 +273,10 @@ async function request(path,options={}){
  });
 
  let j;
-
  try{j=await r.json()}
- catch{
-  throw Error('Sunucu yanıtı okunamadı (HTTP '+r.status+')');
- }
+ catch{throw Error('Sunucu yanıtı okunamadı (HTTP '+r.status+')')}
 
- if(!r.ok||!j.success)
-  throw Error(j.error||'HTTP '+r.status);
-
+ if(!r.ok||!j.success)throw Error(j.error||'HTTP '+r.status);
  return j;
 }
 
@@ -413,17 +303,10 @@ async function load(){
   people=a.items||[];
 
   renderPrefs();
-
-  message(
-   'prefStatus',
-   preferences.length+' kayıt buluttan yüklendi.',
-   true
-  );
-
   updateStats();
+  message('prefStatus',preferences.length+' kayıt buluttan yüklendi.',true);
 
   await rebuildProfile();
-
   return true;
 
  }catch(e){
@@ -434,13 +317,10 @@ async function load(){
 
 $('login').onclick=async()=>{
  const password=$('password').value;
-
- if(!password)
-  return message('authStatus','Şifre gir.');
+ if(!password)return message('authStatus','Şifre gir.');
 
  try{
   const remember=$('remember').checked;
-
   const r=await fetch(API+'/auth/login',{
    method:'POST',
    headers:{'Content-Type':'application/json'},
@@ -448,9 +328,7 @@ $('login').onclick=async()=>{
   });
 
   const j=await r.json();
-
-  if(!r.ok||!j.success)
-   throw Error(j.error||'Giriş başarısız');
+  if(!r.ok||!j.success)throw Error(j.error||'Giriş başarısız');
 
   session=j.token;
   $('password').value='';
@@ -465,8 +343,7 @@ $('login').onclick=async()=>{
    clearStoredSession();
   }
 
-  message(
-   'authStatus',
+  message('authStatus',
    j.persistent
     ?'Kalıcı giriş başarılı. Bu tarayıcıda hatırlanacaksın.'
     :'Giriş başarılı. Oturum 1 saat geçerli.',
@@ -482,21 +359,20 @@ $('login').onclick=async()=>{
 
 $('logout').onclick=async()=>{
  if(session){
-  try{
-   await request('/auth/logout',{method:'POST'});
-  }catch{}
+  try{await request('/auth/logout',{method:'POST'})}catch{}
  }
 
  clearSession();
-
  preferences=[];
  people=[];
  profileGenres.clear();
  profileReady=false;
  profileVersion++;
  renderVersion++;
+ discoveryVersion++;
 
  $('remember').checked=false;
+ $('discoveredMovies').replaceChildren();
 
  renderPrefs();
  updateStats();
@@ -505,13 +381,12 @@ $('logout').onclick=async()=>{
  message('authStatus','Oturum kapatıldı.',true);
  message('prefStatus','Giriş bekleniyor.');
  message('engineStatus','Giriş bekleniyor.');
+ message('discoverStatus','Giriş bekleniyor.');
 };
 
 async function restoreSession(){
  try{
-  const saved=JSON.parse(
-   localStorage.getItem(SESSION_KEY)||'null'
-  );
+  const saved=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
 
   if(!saved||!saved.token||Date.now()>=saved.expires){
    clearStoredSession();
@@ -523,7 +398,6 @@ async function restoreSession(){
   const r=await fetch(API+'/auth/session',{
    headers:{Authorization:'Bearer '+session}
   });
-
   const j=await r.json();
 
   if(!r.ok||!j.success||!j.authenticated){
@@ -534,7 +408,6 @@ async function restoreSession(){
   $('remember').checked=true;
 
   const ok=await load();
-
   if(!ok){
    clearSession();
    return;
@@ -548,28 +421,19 @@ async function restoreSession(){
    }));
   }
 
-  message(
-   'authStatus',
-   'Otomatik giriş başarılı. Hoş geldin Murat!',
-   true
-  );
-
+  message('authStatus','Otomatik giriş başarılı. Hoş geldin Murat!',true);
  }catch{
   clearSession();
  }
 }
 
 function updateStats(){
- $('ratedCount').textContent=
-  preferences.filter(p=>
-   p.content_type==='movie'&&
-   p.user_rating!=null
-  ).length;
+ $('ratedCount').textContent=preferences.filter(p=>
+  p.content_type==='movie'&&p.user_rating!=null
+ ).length;
 
  $('favoriteCount').textContent=people.length;
-
- $('recommendCount').textContent=
-  recommendations.length;
+ $('recommendCount').textContent=recommendations.length;
 }
 
 function renderPrefs(){
@@ -577,31 +441,23 @@ function renderPrefs(){
  root.replaceChildren();
 
  for(const p of preferences){
-  const c=node(
-   'span',
+  const c=node('span',
    `${p.content_type==='tv'?'📺':'🎬'} ${p.title} • ${p.status}`+
    (p.user_rating?' • '+p.user_rating+'/10':'')
   );
-
   c.className='chip';
 
   const b=node('button','×');
   b.type='button';
-
   b.onclick=async()=>{
    if(!confirm('Bu kaydı silmek istiyor musun?'))return;
-
    try{
     await request('/api/preferences?'+new URLSearchParams({
      content_type:p.content_type,
      tmdb_id:p.tmdb_id
     }),{method:'DELETE'});
-
     await load();
-
-   }catch(e){
-    message('prefStatus',e.message);
-   }
+   }catch(e){message('prefStatus',e.message)}
   };
 
   c.append(b);
@@ -616,19 +472,12 @@ function renderPrefs(){
   c.className='chip';
 
   const b=node('button','×');
-
+  b.type='button';
   b.onclick=async()=>{
    try{
-    await request(
-     '/api/people?tmdb_id='+p.tmdb_id,
-     {method:'DELETE'}
-    );
-
+    await request('/api/people?tmdb_id='+p.tmdb_id,{method:'DELETE'});
     await load();
-
-   }catch(e){
-    message('prefStatus',e.message);
-   }
+   }catch(e){message('prefStatus',e.message)}
   };
 
   c.append(b);
@@ -642,17 +491,11 @@ async function save(v){
    method:'POST',
    body:JSON.stringify(v)
   });
-
   await load();
-
   message('prefStatus',v.title+' kaydedildi.',true);
   return true;
-
  }catch(e){
-  message(
-   'prefStatus',
-   'Kayıt başarısız: '+e.message
-  );
+  message('prefStatus','Kayıt başarısız: '+e.message);
   return false;
  }
 }
@@ -663,23 +506,16 @@ $('addPerson').onclick=async()=>{
  const person_type=$('personType').value;
 
  if(!Number.isSafeInteger(tmdb_id)||tmdb_id<=0||!name)
-  return message(
-   'prefStatus',
-   'Kişi adı ve geçerli TMDb ID gir.'
-  );
+  return message('prefStatus','Kişi adı ve geçerli TMDb ID gir.');
 
  try{
   await request('/api/people',{
    method:'POST',
    body:JSON.stringify({tmdb_id,name,person_type})
   });
-
   $('personName').value='';
   await load();
-
- }catch(e){
-  message('prefStatus',e.message);
- }
+ }catch(e){message('prefStatus',e.message)}
 };
 
 $('saveTv').onclick=()=>{
@@ -687,29 +523,21 @@ $('saveTv').onclick=()=>{
  const title=$('tvTitle').value.trim();
 
  if(!Number.isSafeInteger(tmdb_id)||tmdb_id<=0||!title)
-  return message(
-   'prefStatus',
-   'Geçerli dizi adı ve TMDb TV ID gir.'
-  );
+  return message('prefStatus','Geçerli dizi adı ve TMDb TV ID gir.');
 
  save({
   content_type:'tv',
-  tmdb_id,
-  title,
+  tmdb_id,title,
   status:$('tvStatus').value,
   user_rating:$('tvRating').value
-   ?Number($('tvRating').value)
-   :null
+   ?Number($('tvRating').value):null
  });
 };
 
 function posterUrl(s){
  if(!s)return '';
  if(/^https:\/\//i.test(s))return s;
-
- if(/^\/[^/]/.test(s))
-  return 'https://image.tmdb.org/t/p/w500'+s;
-
+ if(/^\/[^/]/.test(s))return 'https://image.tmdb.org/t/p/w500'+s;
  return '';
 }
 
@@ -723,7 +551,6 @@ function addPoster(c,url,title){
  img.alt=title+' afişi';
  img.loading='lazy';
  img.onerror=()=>img.remove();
-
  c.append(img);
 }
 
@@ -731,50 +558,34 @@ async function imdbFor(tmdb_id){
  try{
   const r=await fetch(API+'/movie/'+tmdb_id);
   const j=await r.json();
-
   return j.success&&/^tt\d+$/.test(j.imdb_id||'')
-   ?j.imdb_id
-   :null;
-
- }catch{
-  return null;
- }
+   ?j.imdb_id:null;
+ }catch{return null}
 }
 
 async function resolveMovie(item){
  if(item.tmdb_id){
   if(item.imdb_id){
    const actual=await imdbFor(item.tmdb_id);
-
    if(actual!==item.imdb_id)
     throw Error('IMDb ve TMDb kimlikleri uyuşmuyor.');
   }
-
   return item;
  }
 
- const r=await fetch(
-  API+'/?query='+encodeURIComponent(item.title)
- );
-
+ const r=await fetch(API+'/?query='+encodeURIComponent(item.title));
  const j=await r.json();
+ if(!j.success)throw Error('Film araması başarısız.');
 
- if(!j.success)
-  throw Error('Film araması başarısız.');
-
- const norm=t=>String(t||'')
-  .toLocaleLowerCase('tr')
-  .replace(/[^\p{L}\p{N}]/gu,'');
-
+ const compact=t=>norm(t).replace(/[^\p{L}\p{N}]/gu,'');
  const candidates=j.results||[];
 
  const exact=candidates.filter(m=>
-  norm(m.title)===norm(item.title)||
-  norm(m.original_title)===norm(item.title)
+  compact(m.title)===compact(item.title)||
+  compact(m.original_title)===compact(item.title)
  );
 
  const pool=exact.length?exact:candidates;
-
  let found=null;
 
  if(item.imdb_id){
@@ -788,36 +599,26 @@ async function resolveMovie(item){
   found=exact[0];
  }
 
- if(!found)
-  throw Error('Film kimliği güvenle eşleştirilemedi.');
+ if(!found)throw Error('Film kimliği güvenle eşleştirilemedi.');
 
  return {
   ...item,
   tmdb_id:found.tmdb_id,
-  imdb_id:item.imdb_id||
-   await imdbFor(found.tmdb_id)
+  imdb_id:item.imdb_id||await imdbFor(found.tmdb_id)
  };
 }
 
 async function getDetails(item){
- const key=item.imdb_id||
-  ('tmdb:'+item.tmdb_id);
+ const key=item.imdb_id||('tmdb:'+item.tmdb_id)||item.title;
 
- if(movieCache.has(key))
-  return movieCache.get(key);
+ if(movieCache.has(key))return movieCache.get(key);
 
  const promise=(async()=>{
   const resolved=await resolveMovie(item);
-
-  const r=await fetch(
-   API+'/movie/'+resolved.tmdb_id+'/details'
-  );
-
+  const r=await fetch(API+'/movie/'+resolved.tmdb_id+'/details');
   const j=await r.json();
 
-  if(!j.success)
-   throw Error(j.error||'Film detayları alınamadı.');
-
+  if(!j.success)throw Error(j.error||'Film detayları alınamadı.');
   if(item.imdb_id&&j.imdb_id!==item.imdb_id)
    throw Error('Film kimliği doğrulanamadı.');
 
@@ -826,9 +627,8 @@ async function getDetails(item){
 
  movieCache.set(key,promise);
 
- try{
-  return await promise;
- }catch(e){
+ try{return await promise}
+ catch(e){
   movieCache.delete(key);
   throw e;
  }
@@ -836,27 +636,21 @@ async function getDetails(item){
 
 function watchControls(c,item){
  const box=node('div');
-
  const label=node('label');
  const check=node('input');
  check.type='checkbox';
-
  label.append(check,node('span',' İzledim'));
  box.append(label);
 
  const controls=node('div');
  controls.hidden=true;
-
  const rating=ratingSelect();
  const saveBtn=node('button','Puanımı kaydet');
  saveBtn.className='action';
-
  const info=node('p','');
  info.className='small';
 
- check.onchange=()=>{
-  controls.hidden=!check.checked;
- };
+ check.onchange=()=>{controls.hidden=!check.checked};
 
  saveBtn.onclick=async()=>{
   if(!rating.value){
@@ -869,10 +663,7 @@ function watchControls(c,item){
 
   try{
    const resolved=await resolveMovie(item);
-
-   const imdb_id=resolved.imdb_id||
-    await imdbFor(resolved.tmdb_id);
-
+   const imdb_id=resolved.imdb_id||await imdbFor(resolved.tmdb_id);
    const score=Number(rating.value);
 
    const ok=await save({
@@ -880,8 +671,7 @@ function watchControls(c,item){
     tmdb_id:Number(resolved.tmdb_id),
     imdb_id,
     title:item.title,
-    status:score>=7?'liked':
-     score<=4?'disliked':'watched',
+    status:score>=7?'liked':score<=4?'disliked':'watched',
     user_rating:score
    });
 
@@ -889,11 +679,8 @@ function watchControls(c,item){
     ?'Puan D1 veritabanına kaydedildi.'
     :'Kayıt başarısız.';
 
-  }catch(e){
-   info.textContent=e.message;
-  }finally{
-   saveBtn.disabled=false;
-  }
+  }catch(e){info.textContent=e.message}
+  finally{saveBtn.disabled=false}
  };
 
  controls.append(rating,saveBtn);
@@ -903,15 +690,12 @@ function watchControls(c,item){
 
  later.onclick=async()=>{
   later.disabled=true;
-
   try{
    const resolved=await resolveMovie(item);
-
    const ok=await save({
     content_type:'movie',
     tmdb_id:Number(resolved.tmdb_id),
-    imdb_id:resolved.imdb_id||
-     await imdbFor(resolved.tmdb_id),
+    imdb_id:resolved.imdb_id||await imdbFor(resolved.tmdb_id),
     title:item.title,
     status:'watchlist',
     user_rating:null
@@ -921,15 +705,34 @@ function watchControls(c,item){
     ?'İzleme listesine kaydedildi.'
     :'Kayıt başarısız.';
 
-  }catch(e){
-   info.textContent=e.message;
-  }finally{
-   later.disabled=false;
-  }
+  }catch(e){info.textContent=e.message}
+  finally{later.disabled=false}
  };
 
  box.append(later);
  c.append(box);
+}
+
+function addDetails(c,details){
+ if(!details)return;
+
+ if(details.genres?.length){
+  const g=node('p','🎞️ '+details.genres.map(x=>x.name).join(', '));
+  g.className='small muted';
+  c.append(g);
+ }
+
+ if(details.director)c.append(node('p','🎥 '+details.director));
+
+ if(details.cast?.length){
+  c.append(node('p','🎭 '+details.cast.slice(0,5).join(', ')));
+ }
+
+ if(details.overview){
+  const o=node('p',details.overview);
+  o.className='overview small muted';
+  c.append(o);
+ }
 }
 
 async function enrichCard(card,item){
@@ -937,7 +740,6 @@ async function enrichCard(card,item){
 
  try{
   const found=await getDetails(item);
-
   if(!card.isConnected)return;
 
   const src=posterUrl(found.poster);
@@ -953,10 +755,7 @@ async function enrichCard(card,item){
   }
 
   if(found.cast?.length&&!card.querySelector('.cast')){
-   const cast=node(
-    'p',
-    '🎭 '+found.cast.slice(0,5).join(', ')
-   );
+   const cast=node('p','🎭 '+found.cast.slice(0,5).join(', '));
    cast.className='cast';
    card.querySelector('h3')?.after(cast);
   }
@@ -970,131 +769,75 @@ async function enrichCard(card,item){
   if(found.overview&&!card.querySelector('.overview')){
    const o=node('p',found.overview);
    o.className='overview small muted';
-   o.style.maxHeight='6em';
-   o.style.overflow='hidden';
    card.querySelector('h3')?.after(o);
   }
-
  }catch(e){
-  console.warn(
-   'Film detayları yüklenemedi:',
-   item.title,e
-  );
+  console.warn('Film detayları yüklenemedi:',item.title,e);
  }
 }
 
 $('searchForm').onsubmit=async e=>{
  e.preventDefault();
-
  const root=$('results');
  root.replaceChildren();
-
  message('searchStatus','Aranıyor...',true);
 
  try{
   const r=await fetch(
-   API+'/?query='+
-   encodeURIComponent($('query').value.trim())
+   API+'/?query='+encodeURIComponent($('query').value.trim())
   );
-
   const j=await r.json();
+  if(!j.success)throw Error(j.error||'Arama başarısız');
 
-  if(!j.success)
-   throw Error(j.error||'Arama başarısız');
-
-  message(
-   'searchStatus',
-   (j.results||[]).length+' sonuç.',
-   true
-  );
+  message('searchStatus',(j.results||[]).length+' sonuç.',true);
 
   for(const m of (j.results||[]).slice(0,15)){
    const c=node('article');
    c.className='card';
-
    addPoster(c,m.poster,m.title);
-
-   c.append(node(
-    'h3',
-    m.title+' ('+(m.year||'?')+')'
-   ));
-
-   watchControls(c,{
-    tmdb_id:m.tmdb_id,
-    title:m.title
-   });
-
+   c.append(node('h3',m.title+' ('+(m.year||'?')+')'));
+   watchControls(c,{tmdb_id:m.tmdb_id,title:m.title});
    root.append(c);
-
-   enrichCard(c,{
-    tmdb_id:m.tmdb_id,
-    title:m.title
-   });
+   enrichCard(c,{tmdb_id:m.tmdb_id,title:m.title});
   }
-
- }catch(e){
-  message('searchStatus',e.message);
- }
+ }catch(e){message('searchStatus',e.message)}
 };
 
 function parseCSV(text){
  const rows=[];
  let row=[],field='',quote=false;
-
  text=text.replace(/^\uFEFF/,'');
 
  for(let i=0;i<text.length;i++){
   const c=text[i];
 
   if(c==='"'){
-   if(quote&&text[i+1]==='"'){
-    field+='"';
-    i++;
-   }else quote=!quote;
-
+   if(quote&&text[i+1]==='"'){field+='"';i++}
+   else quote=!quote;
   }else if(c===','&&!quote){
-   row.push(field);
-   field='';
-
+   row.push(field);field='';
   }else if((c==='\n'||c==='\r')&&!quote){
    if(c==='\r'&&text[i+1]==='\n')i++;
-
    row.push(field);
-
-   if(row.some(x=>x.trim()))
-    rows.push(row);
-
-   row=[];
-   field='';
-
-  }else{
-   field+=c;
-  }
+   if(row.some(x=>x.trim()))rows.push(row);
+   row=[];field='';
+  }else field+=c;
  }
 
  row.push(field);
-
- if(row.some(x=>x.trim()))
-  rows.push(row);
-
+ if(row.some(x=>x.trim()))rows.push(row);
  const head=rows.shift()||[];
 
  return rows.map(r=>Object.fromEntries(
-  head.map((h,i)=>[
-   h.trim(),
-   (r[i]||'').trim()
-  ])
+  head.map((h,i)=>[h.trim(),(r[i]||'').trim()])
  ));
 }
 
 function csvItem(r){
- const imdb_id=(
-  r['IMDb Link']||r.imdb_id||''
- ).match(/tt\d+/)?.[0]||null;
+ const imdb_id=(r['IMDb Link']||r.imdb_id||'')
+  .match(/tt\d+/)?.[0]||null;
 
- const tmdb_id=Number(
-  r['TMDb ID']||r.tmdb_id||0
- );
+ const tmdb_id=Number(r['TMDb ID']||r.tmdb_id||0);
 
  return {
   title:r.Title||'',
@@ -1104,26 +847,16 @@ function csvItem(r){
  };
 }
 
-function genreNames(r){
- return String(r.Genre||'')
-  .split(',')
-  .map(x=>x.trim().toLowerCase())
-  .filter(Boolean);
-}
-
 async function rebuildProfile(){
  const version=++profileVersion;
-
  profileReady=false;
  profileGenres.clear();
 
  const rated=preferences.filter(p=>
-  p.content_type==='movie'&&
-  p.user_rating!=null
+  p.content_type==='movie'&&p.user_rating!=null
  );
 
- message(
-  'engineStatus',
+ message('engineStatus',
   rated.length+' filmden kişisel tür profili oluşturuluyor...',
   true
  );
@@ -1135,7 +868,6 @@ async function rebuildProfile(){
     imdb_id:p.imdb_id||null,
     title:p.title
    });
-
    return {p,details};
   })
  );
@@ -1146,19 +878,13 @@ async function rebuildProfile(){
 
  for(const result of results){
   if(result.status!=='fulfilled')continue;
-
   successful++;
 
   const {p,details}=result.value;
-  const rating=Number(p.user_rating);
-
-  // 5/10 is neutral; higher scores are positive.
-  // Lower scores reduce the corresponding genre preference.
-  const weight=(rating-5)/5;
+  const weight=(Number(p.user_rating)-5)/5;
 
   for(const genre of details.genres||[]){
    const id=Number(genre.id);
-
    profileGenres.set(
     id,
     (profileGenres.get(id)||0)+weight
@@ -1168,11 +894,14 @@ async function rebuildProfile(){
 
  profileReady=true;
 
- message(
-  'engineStatus',
+ message('engineStatus',
   successful+' / '+rated.length+
-  ' puanlı filmin tür bilgisi doğrulandı. '+
-  'Öneriler yeniden hesaplanıyor.',
+  ' puanlı filmin tür bilgisi doğrulandı.',
+  true
+ );
+
+ message('discoverStatus',
+  'Kişisel profil hazır. Yeni filmler keşfedebilirsin.',
   true
  );
 
@@ -1180,14 +909,11 @@ async function rebuildProfile(){
 }
 
 function calculateFit(r,details){
- if(!details||!profileReady)
-  return null;
+ if(!details||!profileReady)return null;
 
  const reasons=[];
-
  const genres=details.genres||[];
-
- let genreScore=0;
+ let genreScore=0.5;
 
  if(profileGenres.size&&genres.length){
   const weights=genres.map(g=>
@@ -1198,102 +924,86 @@ function calculateFit(r,details){
   const negative=weights.filter(x=>x<0);
 
   const pos=positive.length
-   ?positive.reduce((a,b)=>a+b,0)/positive.length
-   :0;
-
+   ?positive.reduce((a,b)=>a+b,0)/positive.length:0;
   const neg=negative.length
-   ?negative.reduce((a,b)=>a+b,0)/negative.length
-   :0;
+   ?negative.reduce((a,b)=>a+b,0)/negative.length:0;
 
-  genreScore=Math.max(
-   0,
-   Math.min(1,0.5+0.5*(pos+neg))
-  );
+  genreScore=Math.max(0,Math.min(1,0.5+0.5*(pos+neg)));
 
   if(positive.length)
    reasons.push('Beğendiğin türlerle benzerlik');
- }else{
-  genreScore=0.5;
  }
 
- const favoriteDirectors=people.filter(p=>
-  p.person_type==='director'
- );
-
- const favoriteActors=people.filter(p=>
-  p.person_type==='actor'
- );
-
- const norm=s=>String(s||'')
-  .trim()
-  .toLocaleLowerCase('tr');
-
- const directorMatch=favoriteDirectors.some(p=>
+ const directorMatch=people.some(p=>
+  p.person_type==='director'&&
   norm(p.name)===norm(details.director)
  );
 
- const actorMatch=favoriteActors.some(p=>
-  (details.cast||[]).some(c=>
-   norm(c)===norm(p.name)
-  )
+ const actorMatch=people.some(p=>
+  p.person_type==='actor'&&
+  (details.cast||[]).some(c=>norm(c)===norm(p.name))
  );
 
- const directorScore=directorMatch?1:0;
- const actorScore=actorMatch?1:0;
-
- if(directorMatch)
-  reasons.push('Favori yönetmenin');
-
- if(actorMatch)
-  reasons.push('Favori oyuncun');
+ if(directorMatch)reasons.push('Favori yönetmenin');
+ if(actorMatch)reasons.push('Favori oyuncun');
 
  const imdb=Number(r['IMDb Rating']);
-
- const imdbScore=Number.isFinite(imdb)&&imdb>=0&&imdb<=10
-  ?imdb/10
-  :0.5;
-
- const otherScore=0.5;
+ const imdbScore=Number.isFinite(imdb)&&imdb>0&&imdb<=10
+  ?imdb/10:0.5;
 
  const score=100*(
   0.45*genreScore+
-  0.20*directorScore+
-  0.15*actorScore+
+  0.20*(directorMatch?1:0)+
+  0.15*(actorMatch?1:0)+
   0.15*imdbScore+
-  0.05*otherScore
+  0.05*0.5
  );
 
  return {
   value:Math.round(Math.max(0,Math.min(100,score))),
   reasons:reasons.length
-   ?reasons
-   :['Tür ve IMDb kalite sinyalleri']
+   ?reasons:['Tür ve kalite sinyalleri']
  };
 }
 
 function isBlocked(r){
  const item=csvItem(r);
 
- const blockedImdb=new Set(
-  preferences
-   .filter(p=>p.content_type==='movie')
-   .map(p=>p.imdb_id)
-   .filter(Boolean)
+ return preferences.some(p=>
+  p.content_type==='movie'&&(
+   (item.imdb_id&&p.imdb_id===item.imdb_id)||
+   (item.tmdb_id&&String(p.tmdb_id)===String(item.tmdb_id))
+  )
  );
+}
 
- const blockedTmdb=new Set(
-  preferences
-   .filter(p=>p.content_type==='movie')
-   .map(p=>String(p.tmdb_id))
+function fitElement(fit){
+ const el=node('div',
+  fit?'🧠 Personal Fit: '+fit.value+'%'
+     :'🧠 Personal Fit: Hesaplanamadı'
  );
+ el.className='fit';
 
- return blockedImdb.has(item.imdb_id)||
-  (item.tmdb_id&&blockedTmdb.has(String(item.tmdb_id)));
+ if(fit){
+  if(fit.value<50)el.classList.add('low');
+  else if(fit.value<70)el.classList.add('medium');
+ }
+
+ return el;
+}
+
+function addImdbLink(c,imdb_id){
+ if(!imdb_id)return;
+
+ const a=node('a','IMDb ↗');
+ a.href='https://www.imdb.com/title/'+imdb_id+'/';
+ a.target='_blank';
+ a.rel='noopener';
+ c.append(a);
 }
 
 async function renderRecommendations(){
  const version=++renderVersion;
-
  const root=$('recommendations');
  root.replaceChildren();
 
@@ -1308,13 +1018,10 @@ async function renderRecommendations(){
   filtered.length+' / '+recommendations.length+
   ' öneri. Film bilgileri doğrulanıyor...';
 
- if(!filtered.length)return;
-
  const entries=filtered.slice(0,60).map((r,index)=>({
   r,index,details:null,fit:null
  }));
 
- // Limit simultaneous TMDb requests.
  const workers=Array.from(
   {length:Math.min(4,entries.length)},
   async(_,workerIndex)=>{
@@ -1325,23 +1032,16 @@ async function renderRecommendations(){
 
     try{
      entry.details=await getDetails(csvItem(entry.r));
-
      if(version!==renderVersion)return;
-
      entry.fit=calculateFit(entry.r,entry.details);
-
     }catch(e){
-     console.warn(
-      'Öneri eşleştirilemedi:',
-      entry.r.Title,e.message
-     );
+     console.warn('Öneri eşleştirilemedi:',entry.r.Title,e.message);
     }
    }
   }
  );
 
  await Promise.all(workers);
-
  if(version!==renderVersion)return;
 
  const sort=$('sort').value;
@@ -1361,110 +1061,47 @@ async function renderRecommendations(){
  root.replaceChildren();
 
  for(const entry of entries){
-  if(version!==renderVersion)return;
-
   const {r,details,fit}=entry;
   const item=csvItem(r);
 
   const c=node('article');
   c.className='card';
 
-  addPoster(
-   c,
-   details?.poster||r.Poster||r.poster,
-   item.title
-  );
-
+  addPoster(c,details?.poster||r.Poster||r.poster,item.title);
   c.append(node('h3',item.title));
 
-  const meta=node(
-   'p',
-   (r.Year||'')+
-   ' • IMDb '+(r['IMDb Rating']||'?')
+  const meta=node('p',
+   (r.Year||'')+' • IMDb '+(r['IMDb Rating']||'?')
   );
-
   meta.className='small muted';
-  c.append(meta);
+  c.append(meta,fitElement(fit));
 
-  const fitText=fit
-   ?'🧠 Personal Fit: '+fit.value+'%'
-   :'🧠 Personal Fit: Hesaplanamadı';
-
-  const fitEl=node('div',fitText);
-  fitEl.className='fit';
-
-  if(fit){
-   if(fit.value<50)fitEl.classList.add('low');
-   else if(fit.value<70)fitEl.classList.add('medium');
-  }
-
-  c.append(fitEl);
-
-  const reason=node(
-   'div',
-   fit
-    ?fit.reasons.join(' • ')
-    :'Film bilgileri güvenle doğrulanamadı.'
+  const reason=node('div',
+   fit?fit.reasons.join(' • ')
+      :'Film bilgileri güvenle doğrulanamadı.'
   );
-
   reason.className='reason';
   c.append(reason);
 
-  if(details?.genres?.length){
-   const g=node(
-    'p',
-    '🎞️ '+details.genres.map(x=>x.name).join(', ')
-   );
+  addDetails(c,details);
 
-   g.className='small muted';
-   c.append(g);
-  }
+  if(r.Why)c.append(node('p','CSV öneri nedeni: '+r.Why));
 
-  if(details?.director){
-   c.append(node('p','🎥 '+details.director));
-  }
-
-  if(details?.cast?.length){
-   c.append(node(
-    'p',
-    '🎭 '+details.cast.slice(0,5).join(', ')
-   ));
-  }
-
-  if(details?.overview){
-   const overview=node('p',details.overview);
-   overview.className='small muted';
-   c.append(overview);
-  }
-
-  if(r.Why){
-   c.append(node('p','CSV öneri nedeni: '+r.Why));
-  }
-
-  c.append(node(
-   'p',
+  c.append(node('p',
    'Prime Video TR: '+(r['Prime Video TR']||'?')+
    ' • IPTV: '+(r['IPTV Availability']||'?')
   ));
 
   if(r['Prime Rent']==='Yes'||r['Prime Buy']==='Yes'){
-   c.append(node(
-    'p',
+   c.append(node('p',
     'Prime kiralama: '+(r['Prime Rent']||'?')+
     ' • Satın alma: '+(r['Prime Buy']||'?')
    ));
   }
 
-  if(item.imdb_id){
-   const a=node('a','IMDb ↗');
-   a.href='https://www.imdb.com/title/'+item.imdb_id+'/';
-   a.target='_blank';
-   a.rel='noopener';
-   c.append(a);
-  }
+  addImdbLink(c,item.imdb_id);
 
   const provider=r['Watch Providers Link'];
-
   if(provider&&/^https:\/\//.test(provider)){
    const a=node('a',' • İzleme seçenekleri ↗');
    a.href=provider;
@@ -1489,7 +1126,6 @@ $('sort').onchange=renderRecommendations;
 
 $('csv').onchange=async e=>{
  const f=e.target.files?.[0];
-
  if(f){
   recommendations=parseCSV(await f.text());
   updateStats();
@@ -1497,12 +1133,170 @@ $('csv').onchange=async e=>{
  }
 };
 
+// AGENT 6.8: AUTOMATIC DISCOVERY
+
+$('discoverBtn').onclick=async()=>{
+ const version=++discoveryVersion;
+ const button=$('discoverBtn');
+ const root=$('discoveredMovies');
+
+ if(!session)
+  return message('discoverStatus','Önce giriş yapmalısın.');
+
+ if(!profileReady)
+  return message('discoverStatus','Kişisel profil henüz hazır değil.');
+
+ button.disabled=true;
+ root.replaceChildren();
+
+ message('discoverStatus','Yeni filmler aranıyor...',true);
+
+ try{
+  const rankedGenres=[...profileGenres.entries()]
+   .filter(([id,weight])=>weight>0)
+   .sort((a,b)=>b[1]-a[1])
+   .slice(0,3)
+   .map(([id])=>id);
+
+  const genres=rankedGenres.length?rankedGenres:[878,18,53];
+  const minRating=$('discoverRating').value;
+
+  const searches=await Promise.all(
+   genres.map(async genre=>{
+    const params=new URLSearchParams({
+     genres:String(genre),
+     min_rating:minRating,
+     page:'1'
+    });
+
+    const response=await fetch(API+'/discover/movies?'+params);
+    const data=await response.json();
+
+    if(!response.ok||!data.success)
+     throw Error(data.error||'Film keşfi başarısız.');
+
+    return data.results||[];
+   })
+  );
+
+  const candidates=new Map();
+
+  for(const list of searches){
+   for(const movie of list){
+    if(movie.tmdb_id)candidates.set(movie.tmdb_id,movie);
+   }
+  }
+
+  const savedIds=new Set(
+   preferences.filter(p=>p.content_type==='movie')
+    .map(p=>String(p.tmdb_id))
+  );
+
+  const savedImdb=new Set(
+   preferences.filter(p=>p.content_type==='movie')
+    .map(p=>p.imdb_id).filter(Boolean)
+  );
+
+  const csvImdb=new Set(
+   recommendations.map(r=>csvItem(r).imdb_id).filter(Boolean)
+  );
+
+  const csvTmdb=new Set(
+   recommendations.map(r=>csvItem(r).tmdb_id)
+    .filter(Boolean).map(String)
+  );
+
+  const eligible=[...candidates.values()]
+   .filter(m=>!savedIds.has(String(m.tmdb_id)))
+   .filter(m=>!csvTmdb.has(String(m.tmdb_id)))
+   .filter(m=>Number(m.vote_count)>=100)
+   .filter(m=>m.title);
+
+  const evaluated=[];
+
+  for(const movie of eligible){
+   if(version!==discoveryVersion)return;
+
+   try{
+    const details=await getDetails({
+     tmdb_id:movie.tmdb_id,
+     title:movie.title
+    });
+
+    if(details.imdb_id&&(
+     savedImdb.has(details.imdb_id)||
+     csvImdb.has(details.imdb_id)
+    ))continue;
+
+    const fit=calculateFit({'IMDb Rating':''},details);
+    if(!fit)continue;
+
+    evaluated.push({movie,details,fit});
+
+   }catch(e){
+    console.warn('Keşif detayı alınamadı:',movie.title,e);
+   }
+  }
+
+  if(version!==discoveryVersion)return;
+
+  evaluated.sort((a,b)=>
+   b.fit.value-a.fit.value||
+   b.movie.rating-a.movie.rating
+  );
+
+  root.replaceChildren();
+
+  for(const item of evaluated.slice(0,20)){
+   const {movie,details,fit}=item;
+   const card=node('article');
+   card.className='card';
+
+   addPoster(card,details.poster||movie.poster,movie.title);
+
+   card.append(node('h3',
+    movie.title+' ('+(movie.year||'?')+')'
+   ));
+
+   card.append(fitElement(fit));
+
+   const reason=node('div',fit.reasons.join(' • '));
+   reason.className='reason';
+   card.append(reason);
+
+   card.append(node('p',
+    '⭐ TMDb: '+Number(movie.rating||0).toFixed(1)
+   ));
+
+   addDetails(card,details);
+   addImdbLink(card,details.imdb_id);
+
+   watchControls(card,{
+    tmdb_id:movie.tmdb_id,
+    imdb_id:details.imdb_id||null,
+    title:movie.title
+   });
+
+   root.append(card);
+  }
+
+  message('discoverStatus',
+   candidates.size+' aday bulundu. '+
+   evaluated.length+' uygun film değerlendirildi. '+
+   Math.min(20,evaluated.length)+' yeni öneri gösteriliyor.',
+   true
+  );
+
+ }catch(e){
+  message('discoverStatus','Keşif hatası: '+e.message);
+ }finally{
+  button.disabled=false;
+ }
+};
+
 async function auto(){
  try{
-  const r=await fetch(
-   './recommendations.csv',
-   {cache:'no-store'}
-  );
+  const r=await fetch('./recommendations.csv',{cache:'no-store'});
 
   if(r.ok){
    recommendations=parseCSV(await r.text());
@@ -1512,7 +1306,6 @@ async function auto(){
    $('recommendStatus').textContent=
     'recommendations.csv bulunamadı; dosya yükleyebilirsin.';
   }
-
  }catch{
   $('recommendStatus').textContent=
    'Öneriler yüklenemedi; CSV seçebilirsin.';
