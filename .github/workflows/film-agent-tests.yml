@@ -85,6 +85,9 @@ jobs:
           }
           NODE
 
+      - name: Test Personal Fit algorithm
+        run: node --test tests/personal-fit.test.js
+
       - name: Test summary
         run: |
           echo "Film Agent basic validation completed."
